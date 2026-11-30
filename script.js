@@ -1,5 +1,5 @@
 (function(){
-  // ВСТАВЬ СЮДА ссылку веб-приложения Google Apps Script (заканчивается на /exec)
+https://script.google.com/macros/s/AKfycbyN9m_ULK2oO4T1QAdvHMU0znLAFygPNPZuHMkErOxwqthlex5LHaWBOGsoBzwC6mdK3Q/exec
   var SHEETS_URL='ВСТАВЬ_СЮДА_URL';
 
   function track(ev){
