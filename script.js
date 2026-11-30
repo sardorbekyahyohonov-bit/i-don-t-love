@@ -1,4 +1,17 @@
 (function(){
+  // ВСТАВЬ СЮДА ссылку веб-приложения Google Apps Script (заканчивается на /exec)
+  var SHEETS_URL='ВСТАВЬ_СЮДА_URL';
+
+  function track(ev){
+    if(SHEETS_URL.indexOf('http')!==0)return;
+    try{
+      var dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'телефон':'компьютер';
+      fetch(SHEETS_URL+'?event='+encodeURIComponent(ev)+'&device='+encodeURIComponent(dev),
+        {method:'GET',mode:'no-cors',keepalive:true});
+    }catch(e){}
+  }
+  track('Зашла на сайт');
+
   var env=document.getElementById('env'),hint=document.getElementById('hint');
   var noBtn=document.getElementById('no'),small=document.getElementById('small');
   var opened=false,noCount=0;
@@ -8,7 +21,7 @@
     if(id==='g'){setTimeout(startGalaxy,600);return}
     setTimeout(function(){document.getElementById(id).classList.add('on')},550);
   }
-  document.getElementById('surprise').addEventListener('click',function(){show('g')});
+  document.getElementById('surprise').addEventListener('click',function(){track('Нажала «Сюрприз для тебя»');show('g')});
 
   var PHOTO=window.PHOTO_DATA;
   var gStarted=false;
@@ -39,7 +52,7 @@
     };
     var cols_=1,rows_=1;
     img.src=PHOTO;
-    cv.addEventListener('click',function(){if(!morph&&P.length){morph=true;gtext.classList.add('gone')}});
+    cv.addEventListener('click',function(){if(!morph&&P.length){morph=true;track('Нажала на галактику (фото)');gtext.classList.add('gone')}});
     var t0=0;
     function frame(ts){
       ctx.fillStyle='rgba(5,3,15,.35)';ctx.fillRect(0,0,W,H);
@@ -71,18 +84,18 @@
   }
 
   env.addEventListener('click',function(){
-    if(opened)return; opened=true;
+    if(opened)return; opened=true; track('Открыла открытку');
     env.classList.add('open'); hint.style.opacity=0;
     setTimeout(function(){env.classList.add('fade')},4800);
     setTimeout(function(){show('s2')},5300);
   });
 
   document.getElementById('yes').addEventListener('click',function(){
-    show('s3'); setTimeout(hearts,900);
+    track('Нажала ДА'); show('s3'); setTimeout(hearts,900);
   });
 
   noBtn.addEventListener('click',function(){
-    noCount++;
+    noCount++; track('Нажала НЕТ (раз '+noCount+')');
     noBtn.classList.remove('shake'); void noBtn.offsetWidth; noBtn.classList.add('shake');
     if(navigator.vibrate){try{navigator.vibrate(200)}catch(e){}}
     if(noCount===1){small.textContent='подумай ещё раз'}
