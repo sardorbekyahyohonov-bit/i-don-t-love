@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для тебя</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+
+  <div class="scene on" id="s1">
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="letter"><span>Я долго думал над этим и решил сказать это сейчас</span></div>
+      <div class="front"></div>
+      <div class="bottom"></div>
+      <div class="flap"></div>
+      <div class="seal">💌</div>
+    </div>
+    <div class="hint" id="hint">Нажми на открытку</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="card">
+      <div class="big">💗</div>
+      <h1>Ты любишь меня…?</h1>
+      <div class="btns">
+        <div class="col"><button class="yes" id="yes">Да</button></div>
+        <div class="col"><button class="no" id="no">Нет</button><div class="small" id="small"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="card">
+      <div class="big">❤️</div>
+      <h1>Я тоже тебя люблю</h1>
+      <button class="yes sur" id="surprise">Сюрприз для тебя 🎁</button>
+    </div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="card">
+      <div class="big sad">💔</div>
+      <h1>Почему? В чём я тебе не нравлюсь?</h1>
+    </div>
+  </div>
+
+</div>
+
+<div id="galaxy"><div id="gtext">Нажми на галактику ✨</div><canvas id="gc"></canvas></div>
+
+<script src="photo.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
